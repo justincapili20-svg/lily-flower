@@ -1,0 +1,78 @@
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #030204;
+}
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+}
+#bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+#stage {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  pointer-events: none;
+}
+.love {
+  position: fixed;
+  right: calc(50vw + 0.055 * min(100vw, 75dvh));
+  bottom: clamp(16px, 3.5dvh, 32px);
+  z-index: 2;
+  margin: 0;
+  max-width: calc(50vw - 0.055 * min(100vw, 75dvh) - 16px);
+  text-align: right;
+  font: italic 600 clamp(1.05rem, 1.8vw, 1.55rem)/1.2 Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  letter-spacing: 0.02em;
+  color: #f8e0ec;
+  text-shadow: 0 0 24px rgba(238, 54, 144, 0.55), 0 3px 14px rgba(3, 2, 4, 0.98), 0 0 34px rgba(3, 2, 4, 0.95);
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+}
+.love.show {
+  animation: loveReveal 1s cubic-bezier(0.22, 1, 0.36, 1) forwards, loveFloat 5s ease-in-out 1s infinite;
+}
+@media (max-width: 600px) {
+  .love {
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: calc(100vw - 32px);
+    text-align: center;
+  }
+}
+@keyframes loveReveal {
+  0% { opacity: 0; translate: 0 14px; filter: blur(4px); }
+  100% { opacity: 0.92; translate: 0 0; filter: blur(0); }
+}
+@keyframes loveFloat {
+  0%, 100% { opacity: 0.92; filter: drop-shadow(0 0 10px rgba(238, 54, 144, 0.25)); }
+  50% { opacity: 1; filter: drop-shadow(0 0 18px rgba(238, 54, 144, 0.5)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .love, .love.show { animation: none; opacity: 1; }
+}
